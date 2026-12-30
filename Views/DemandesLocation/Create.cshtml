@@ -1,0 +1,15 @@
+@model GestionLocation.Models.DemandeLocation
+@{
+    ViewData["Title"] = "Nouvelle demande";
+}
+<div class="container py-4">
+    <h1>Demander une location</h1>
+    <form asp-action="Create" method="post" class="col-md-6">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3"><label asp-for="AnnonceId" class="form-label">Annonce</label><select asp-for="AnnonceId" asp-items="ViewBag.AnnonceId" class="form-select"><option value="">Sélectionner une annonce</option></select><span asp-validation-for="AnnonceId" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="Message" class="form-label"></label><textarea asp-for="Message" class="form-control"></textarea><span asp-validation-for="Message" class="text-danger"></span></div>
+        <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+        <a asp-action="Index" class="btn btn-secondary">Retour</a>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,17 @@
+@model GestionLocation.Models.Annonce
+@{
+    ViewData["Title"] = "Créer une annonce";
+}
+<div class="container py-4">
+    <h1>Créer une annonce</h1>
+    <form asp-action="Create" method="post" class="col-md-6">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3"><label asp-for="Titre" class="form-label"></label><input asp-for="Titre" class="form-control" /><span asp-validation-for="Titre" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="PrixMensuel" class="form-label"></label><input asp-for="PrixMensuel" class="form-control" /><span asp-validation-for="PrixMensuel" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="BienImmobilierId" class="form-label">Bien immobilier</label><select asp-for="BienImmobilierId" asp-items="ViewBag.BienImmobilierId" class="form-select"><option value="">Sélectionner un bien</option></select><span asp-validation-for="BienImmobilierId" class="text-danger"></span></div>
+        <button type="submit" class="btn btn-primary">Créer</button>
+        <a asp-action="Index" class="btn btn-secondary">Retour</a>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

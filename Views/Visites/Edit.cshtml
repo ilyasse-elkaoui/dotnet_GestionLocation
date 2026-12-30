@@ -1,0 +1,24 @@
+@model GestionLocation.Models.Visite
+@{
+    ViewData["Title"] = "Modifier une visite";
+}
+<div class="container py-4">
+    <h1>Modifier une visite</h1>
+    <form asp-action="Edit" method="post" class="col-md-6">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="Id" />
+        <div class="mb-3"><label asp-for="DateVisite" class="form-label"></label><input asp-for="DateVisite" class="form-control" /><span asp-validation-for="DateVisite" class="text-danger"></span></div>
+        @if (User.IsInRole("Admin") || User.IsInRole("Proprietaire"))
+        {
+            <div class="mb-3"><label asp-for="Statut" class="form-label"></label><input asp-for="Statut" class="form-control" /><span asp-validation-for="Statut" class="text-danger"></span></div>
+        }
+        else
+        {
+            <p>Statut : @Model.Statut</p>
+        }
+        <div class="mb-3"><label asp-for="Commentaire" class="form-label"></label><textarea asp-for="Commentaire" class="form-control"></textarea><span asp-validation-for="Commentaire" class="text-danger"></span></div>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a asp-action="Index" class="btn btn-secondary">Retour</a>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

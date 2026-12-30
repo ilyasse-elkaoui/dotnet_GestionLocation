@@ -1,0 +1,83 @@
+@model IEnumerable<GestionLocation.Models.DemandeLocation>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.DateDemande)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Statut)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Message)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UtilisateurId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnnonceId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Utilisateur)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Annonce)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Visites)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ContratLocation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.DateDemande)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Statut)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Message)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.UtilisateurId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.AnnonceId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Utilisateur)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Annonce)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Visites)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ContratLocation)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,25 @@
+@model GestionLocation.Models.BienImmobilier
+@{
+    ViewData["Title"] = "Créer un bien";
+}
+<div class="container py-4">
+    <h1>Créer un bien immobilier</h1>
+    <form asp-action="Create" method="post" class="col-md-6">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3"><label asp-for="Titre" class="form-label"></label><input asp-for="Titre" class="form-control" /><span asp-validation-for="Titre" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="Adresse" class="form-label"></label><input asp-for="Adresse" class="form-control" /><span asp-validation-for="Adresse" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="Ville" class="form-label"></label><input asp-for="Ville" class="form-control" /><span asp-validation-for="Ville" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="Surface" class="form-label"></label><input asp-for="Surface" class="form-control" /><span asp-validation-for="Surface" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="NombreChambres" class="form-label"></label><input asp-for="NombreChambres" class="form-control" /><span asp-validation-for="NombreChambres" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+        <div class="form-check mb-3"><input asp-for="Disponible" class="form-check-input" /><label asp-for="Disponible" class="form-check-label"></label></div>
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="mb-3"><label asp-for="UtilisateurId" class="form-label">Propriétaire</label><select asp-for="UtilisateurId" asp-items="ViewBag.UtilisateurId" class="form-select"><option value="">Sélectionner un propriétaire</option></select><span asp-validation-for="UtilisateurId" class="text-danger"></span></div>
+        }
+        <div class="mb-3"><label asp-for="TypeBienId" class="form-label">Type de bien</label><select asp-for="TypeBienId" asp-items="ViewBag.TypeBienId" class="form-select"><option value="">Sélectionner un type</option></select><span asp-validation-for="TypeBienId" class="text-danger"></span></div>
+        <button type="submit" class="btn btn-primary">Créer</button>
+        <a asp-action="Index" class="btn btn-secondary">Retour</a>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

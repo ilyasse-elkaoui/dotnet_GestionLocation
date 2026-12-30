@@ -1,0 +1,32 @@
+@model GestionLocation.ViewModels.LoginViewModel
+@{
+	ViewData["Title"] = "Connexion";
+}
+
+<div class="container py-5" style="max-width: 520px;">
+	<h1 class="mb-4">Connexion</h1>
+	<form asp-action="Login" method="post">
+		<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+		<input asp-for="ReturnUrl" type="hidden" />
+		<div class="mb-3">
+			<label asp-for="Email" class="form-label">E-mail</label>
+			<input asp-for="Email" class="form-control" autocomplete="email" />
+			<span asp-validation-for="Email" class="text-danger"></span>
+		</div>
+		<div class="mb-3">
+			<label asp-for="MotDePasse" class="form-label">Mot de passe</label>
+			<input asp-for="MotDePasse" class="form-control" autocomplete="current-password" />
+			<span asp-validation-for="MotDePasse" class="text-danger"></span>
+		</div>
+		<div class="form-check mb-3">
+			<input asp-for="SeSouvenirDeMoi" class="form-check-input" />
+			<label asp-for="SeSouvenirDeMoi" class="form-check-label">Se souvenir de moi</label>
+		</div>
+		<button type="submit" class="btn btn-primary">Se connecter</button>
+		<a asp-action="Register" class="btn btn-link">Créer un compte</a>
+	</form>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,229 @@
+﻿
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+        <div class="hero-badge">
+            Votre projet immobilier commence ici
+        </div>
+
+        <h1>
+            Trouvez le bien qui<br />
+            <span>vous ressemble.</span>
+        </h1>
+
+        <p class="hero-description">
+            Découvrez des logements adaptés à votre budget et à votre style de vie.
+            Louez, achetez ou publiez votre bien en toute simplicité.
+        </p>
+
+        <div class="search-panel">
+            <p class="search-panel-label">Que recherchez-vous ?</p>
+            <div class="hero-actions">
+                <a class="search-button" asp-controller="BienImmobiliers" asp-action="Index">
+                    Parcourir les biens <span aria-hidden="true">→</span>
+                </a>
+                <a class="hero-secondary-action" href="#estimation">Je suis propriétaire</a>
+            </div>
+        </div>
+
+        <a class="hero-estimate-link" asp-controller="BienImmobiliers" asp-action="Create">
+            Estimez votre bien gratuitement <span aria-hidden="true">→</span>
+        </a>
+    </div>
+</section>
+
+<!-- TRUST SECTION -->
+<section class="trust-section">
+    <div class="container trust-grid">
+        <div>
+            <strong>Simple</strong>
+            <span>Une recherche facile</span>
+        </div>
+        <div>
+            <strong>Rapide</strong>
+            <span>Trouvez votre logement</span>
+        </div>
+        <div>
+            <strong>Pratique</strong>
+            <span>Gérez vos demandes en ligne</span>
+        </div>
+    </div>
+</section>
+
+<!-- PROPERTIES SECTION -->
+<section class="properties-section" id="biens">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <span class="section-eyebrow">NOTRE SÉLECTION</span>
+                <h2>Découvrez nos biens immobiliers</h2>
+                <p>Des logements sélectionnés pour répondre à vos besoins.</p>
+            </div>
+
+            <a class="outline-button" asp-controller="BienImmobiliers" asp-action="Index">Voir tous les biens <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <article class="property-card">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900"
+                             alt="Appartement moderne" />
+                        <span class="property-tag">À louer</span>
+                    </div>
+                    <div class="property-info">
+                        <span class="property-location">Casablanca · Maarif</span>
+                        <h3>Appartement moderne et lumineux</h3>
+                        <div class="property-details">
+                            <span>2 chambres</span>
+                            <span>1 salle de bain</span>
+                            <span>95 m²</span>
+                        </div>
+                        <div class="property-bottom">
+                            <strong>6 500 DH <small>/ mois</small></strong>
+                            <a asp-controller="BienImmobiliers" asp-action="Index">Découvrir <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="property-card">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900"
+                             alt="Villa avec intérieur élégant" />
+                        <span class="property-tag">À louer</span>
+                    </div>
+                    <div class="property-info">
+                        <span class="property-location">Rabat · Hay Riad</span>
+                        <h3>Villa élégante avec jardin</h3>
+                        <div class="property-details">
+                            <span>3 chambres</span>
+                            <span>2 salles de bain</span>
+                            <span>180 m²</span>
+                        </div>
+                        <div class="property-bottom">
+                            <strong>12 000 DH <small>/ mois</small></strong>
+                            <a asp-controller="BienImmobiliers" asp-action="Index">Découvrir <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="property-card">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=900"
+                             alt="Maison contemporaine" />
+                        <span class="property-tag">À vendre</span>
+                    </div>
+                    <div class="property-info">
+                        <span class="property-location">Marrakech · Guéliz</span>
+                        <h3>Maison contemporaine</h3>
+                        <div class="property-details">
+                            <span>3 chambres</span>
+                            <span>2 salles de bain</span>
+                            <span>150 m²</span>
+                        </div>
+                        <div class="property-bottom">
+                            <strong>1 450 000 DH</strong>
+                            <a asp-controller="BienImmobiliers" asp-action="Index">Découvrir <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ESTIMATION SECTION -->
+<section class="estimation-section" id="estimation">
+    <div class="container estimation-content">
+        <div>
+            <span class="section-eyebrow light">PROPRIÉTAIRES</span>
+            <h2>Bientôt, estimez votre bien immobilier</h2>
+            <p>
+                Notre service d’estimation est en préparation. Consultez la section dédiée
+                pour connaître sa disponibilité et découvrir les biens déjà publiés.
+            </p>
+            <a class="estimate-button" asp-controller="BienImmobiliers" asp-action="Create">
+                Estimez mon bien <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <div class="estimation-visual">
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900"
+                 alt="Salon lumineux d'une propriété" />
+        </div>
+    </div>
+</section>
+
+<!-- ESTIMATION PLACEHOLDER -->
+<section class="estimation-form-section" id="estimation-form">
+    <div class="container">
+        <div class="estimation-placeholder">
+            <span class="section-eyebrow">ESTIMATION IMMOBILIÈRE</span>
+            <h2>Le service d’estimation arrive bientôt</h2>
+            <p>Cette fonctionnalité n’est pas encore disponible. En attendant, vous pouvez consulter les biens déjà publiés.</p>
+            <a class="search-button" asp-controller="BienImmobiliers" asp-action="Index">Consulter les biens <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="features-section" id="fonctionnalites">
+    <div class="container">
+        <div class="section-heading centered">
+            <div>
+                <span class="section-eyebrow">COMMENT ÇA MARCHE ?</span>
+                <h2>L'immobilier devient plus simple</h2>
+                <p>Une plateforme conçue pour les locataires et les propriétaires.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-number">01</div>
+                    <h3>Recherchez un bien</h3>
+                    <p>Explorez les annonces et trouvez un logement adapté à votre budget.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-number">02</div>
+                    <h3>Organisez une visite</h3>
+                    <p>Envoyez une demande de location et planifiez une visite du logement.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-number">03</div>
+                    <h3>Gérez votre location</h3>
+                    <p>Retrouvez vos contrats et suivez vos paiements depuis votre espace.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OWNER CTA -->
+<section class="owner-section" id="publier-bien">
+    <div class="container owner-content">
+        <div>
+            <span class="section-eyebrow light">VOUS ÊTES PROPRIÉTAIRE ?</span>
+            <h2>Votre bien mérite la bonne visibilité.</h2>
+            <p>Préparez votre annonce et présentez votre logement à de futurs locataires.</p>
+        </div>
+
+        <a class="owner-button" asp-controller="BienImmobiliers" asp-action="Create">Publier mon bien <span aria-hidden="true">→</span></a>
+    </div>
+</section>
